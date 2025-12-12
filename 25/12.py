@@ -1,1 +1,1 @@
-print(sum(int(B[:2])*int(B[3:5])>7*sum(map(int,B[6:].split()))for B in open(0)if'x'in B))
+print(sum(eval(B.translate({120:42,58:"/7>",32:43}))for B in open(0)if'x'in B))
