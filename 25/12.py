@@ -1,5 +1,4 @@
 *A,B=open(0).read().split("\n\n")
-A=[A.count('#')for A in A]
 n=0
 for B in B.splitlines():
  a,*b=B.split()
