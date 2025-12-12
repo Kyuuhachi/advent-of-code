@@ -1,8 +1,7 @@
-*A,B=open(0).read().split("\n\n")
+import re
 n=0
-for B in B.splitlines():
- a,*b=B.split()
- w,h=map(int,a[:-1].split('x'))
- *b,=map(int,b)
- n+=7*sum(b)<w*h
+for B in open(0):
+ if 'x' in B:
+  w,h,*s=map(int,re.findall('\d+',B))
+  n+=7*sum(s)<w*h
 print(n)
