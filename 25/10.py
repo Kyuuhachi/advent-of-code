@@ -1,4 +1,4 @@
-from numpy import*
+from numpy import*;r=arange
 
 def F(*V):
  if V not in D:
@@ -12,7 +12,7 @@ for L in open(0):
  P,*Q,R=L.split()
  A=array([*P][1:-1])<'.'
  B=array([bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
- M=arange(1<<len(B))[:,None]>>arange(len(B))&1
+ M=r(1<<len(B))[:,None]>>r(len(B))&1
  n+=M[(M@B%2==A).all(1)].sum(1).min()
  D={(*A*0,):0}
  m+=F(*eval(R[1:-1]+","))
