@@ -4,7 +4,7 @@ def F(*V):
  if V not in D:
   W=[V]-M@B
   K=~((W&1)|(W<0)).any(1)
-  D[V]=min([sum(m)+2*F(*w//2)for m,w in zip(M[K],W[K])])if any(K)else 1e9
+  D[V]=min([sum(m)+2*F(*w//2)for m,w in zip(M[K],W[K])],initial=1e9)
  return D[V]
 
 for L in open(n:=0):
