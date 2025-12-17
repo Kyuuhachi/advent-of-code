@@ -2,7 +2,7 @@ import numpy as np
 
 def F(*V):
  if V not in D:
-  W=np.array([V])-M@B
+  W=[V]-M@B
   K=~((W&1)|(W<0)).any(axis=1)
   D[V]=min(m.sum()+2*F(*w//2)for m,w in zip(M[K],W[K]))if K.any()else 1e9
  return D[V]
