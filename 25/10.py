@@ -3,8 +3,7 @@ from numpy import*;r=arange
 def F(*V):
  if(V in D)<1:
   W=V-M@B
-  K=all(~W&(W>=0),1)
-  D[V]=min([sum(m)+2*F(*w//2)for m,w in zip(M[K],W[K])],initial=1e9)
+  D[V]=min([sum(M[i])+2*F(*W[i]//2)for i in where(all(~W&(W>=0),1))[0]],initial=1e9)
  return D[V]
 
 for L in open(n:=0):
