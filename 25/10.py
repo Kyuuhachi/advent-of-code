@@ -12,7 +12,7 @@ def F(*V):
 n=m=0
 for L in open(0):
  P,*Q,R=L.split()
- A=(np.array([*P][1:-1])<'.').astype(int)
+ A=(np.array([*P][1:-1])<'.')+0
  B=np.zeros((len(Q),len(A)),dtype=int)
  for q,b in zip(Q,B):b[[*eval(q[1:-1]+",")]]=1
  M=np.arange(1<<len(B))[:,None]>>np.arange(len(B))&1
