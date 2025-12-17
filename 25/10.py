@@ -8,8 +8,8 @@ def F(*V):
  return D[V]
 
 for L in open(n:=0):
- P,*Q,R=L.split()
- A=less([*P][1:-1],'.')
+ [_,*P,_],*Q,R=L.split()
+ A=less(P,'.')
  B=array([bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
  M=r(1<<len(B))[:,None]>>r(len(B))&1
  D={(*A*0,):0}
