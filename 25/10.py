@@ -1,18 +1,18 @@
-import numpy as np
+from numpy import*
 
 def F(*V):
  if V not in D:
   W=[V]-M@B
   K=~((W&1)|(W<0)).any(1)
-  D[V]=min(m.sum()+2*F(*w//2)for m,w in zip(M[K],W[K]))if K.any()else 1e9
+  D[V]=min([m.sum()+2*F(*w//2)for m,w in zip(M[K],W[K])])if K.any()else 1e9
  return D[V]
 
 n=m=0
 for L in open(0):
  P,*Q,R=L.split()
- A=np.array([*P][1:-1])<'.'
- B=np.array([np.bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
- M=np.arange(1<<len(B))[:,None]>>np.arange(len(B))&1
+ A=array([*P][1:-1])<'.'
+ B=array([bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
+ M=arange(1<<len(B))[:,None]>>arange(len(B))&1
  n+=M[(M@B%2==A).all(1)].sum(1).min()
  D={(*A*0,):0}
  m+=F(*eval(R[1:-1]+","))
