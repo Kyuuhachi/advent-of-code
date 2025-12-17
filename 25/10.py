@@ -13,8 +13,7 @@ n=m=0
 for L in open(0):
  P,*Q,R=L.split()
  A=np.array([*P][1:-1])<'.'
- B=np.zeros((len(Q),len(A)),dtype=int)
- for q,b in zip(Q,B):b[[*eval(q[1:-1]+",")]]=1
+ B=np.array([np.bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
  M=np.arange(1<<len(B))[:,None]>>np.arange(len(B))&1
  n+=M[(M@B%2==A).all(axis=1)].sum(axis=1).min()
  D={}
