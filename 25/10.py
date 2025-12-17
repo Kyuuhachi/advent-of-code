@@ -14,7 +14,7 @@ for L in open(0):
  B=np.array([np.bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
  M=np.arange(1<<len(B))[:,None]>>np.arange(len(B))&1
  n+=M[(M@B%2==A).all(axis=1)].sum(axis=1).min()
- D={(0,)*len(A):0}
+ D={(*A*0,):0}
  m+=F(*eval(R[1:-1]+","))
 
 print(n,m)
