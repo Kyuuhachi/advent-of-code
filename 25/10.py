@@ -7,14 +7,12 @@ def F(*V):
   D[V]=min([m.sum()+2*F(*w//2)for m,w in zip(M[K],W[K])])if K.any()else 1e9
  return D[V]
 
-n=m=0
-for L in open(0):
+for L in open(n:=0):
  P,*Q,R=L.split()
  A=array([*P][1:-1])<'.'
  B=array([bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
  M=r(1<<len(B))[:,None]>>r(len(B))&1
- n+=M[(M@B%2==A).all(1)].sum(1).min()
  D={(*A*0,):0}
- m+=F(*eval(R[1:-1]+","))
+ n+=M[(M@B%2==A).all(1)].sum(1).min()+F(*eval(R[1:-1]+","))*1j
 
-print(n,m)
+print(n)
