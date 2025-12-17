@@ -3,7 +3,7 @@ from collections import Counter
 
 def F(V):
  if(*V,)not in D:
-  if(V==0).all():return 0
+  if 1-V.any():return 0
   W=V[None,:]-M@B
   K=((W&1==0)&(W>=0)).all(axis=1)
   if(~K).all():return 1e9
