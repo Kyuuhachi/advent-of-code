@@ -2,7 +2,7 @@ import numpy as np
 
 def F(*V):
  if V not in D:
-  if 1-any(V):return 0
+  if~-any(V):return 0
   W=np.array([V])-M@B
   K=((W&1==0)&(W>=0)).all(axis=1)
   if(~K).all():return 1e9
