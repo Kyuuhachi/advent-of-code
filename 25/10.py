@@ -9,10 +9,9 @@ def F(*V):
 
 for L in open(n:=0):
  [_,*P,_],*Q,R=L.split()
- A=less(P,'.')
- B=array([bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
+ B=array([bincount(eval(q[1:-1]+","),minlength=len(P))for q in Q])
  M=r(1<<len(B))[:,None]>>r(len(B))&1
- D={(*A*0,):0}
- n+=M[(M@B%2==A).all(1)].sum(1).min()+F(*eval(R[1:-1]+","))*1j
+ D={(*B[0]*0,):0}
+ n+=M[(M@B%2==less(P,'.')).all(1)].sum(1).min()+F(*eval(R[1:-1]+","))*1j
 
 print(n)
