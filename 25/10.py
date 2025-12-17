@@ -4,7 +4,7 @@ def F(*V):
  if V not in D:
   if~-any(V):return 0
   W=np.array([V])-M@B
-  K=((W&1==0)&(W>=0)).all(axis=1)
+  K=(~(W&1)&(W>=0)).all(axis=1)
   D[V]=min(m.sum()+2*F(*w//2)for m,w in zip(M[K],W[K]))if K.any()else 1e9
  return D[V]
 
