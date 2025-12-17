@@ -2,7 +2,6 @@ import numpy as np
 
 def F(*V):
  if V not in D:
-  if~-any(V):return 0
   W=np.array([V])-M@B
   K=~((W&1)|(W<0)).any(axis=1)
   D[V]=min(m.sum()+2*F(*w//2)for m,w in zip(M[K],W[K]))if K.any()else 1e9
@@ -15,7 +14,7 @@ for L in open(0):
  B=np.array([np.bincount(eval(q[1:-1]+","),minlength=len(A))for q in Q])
  M=np.arange(1<<len(B))[:,None]>>np.arange(len(B))&1
  n+=M[(M@B%2==A).all(axis=1)].sum(axis=1).min()
- D={}
+ D={(0,)*len(A):0}
  m+=F(*eval(R[1:-1]+","))
 
 print(n,m)
