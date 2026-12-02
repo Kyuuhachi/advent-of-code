@@ -1,6 +1,8 @@
 def f():
 	A=0
 	for b in I:A+=~(A+b)%6+1
-	return A
+	print(A)
 *I,=map("rvbgyo".find,input())
-print(f(),I.sort(),f())
+f()
+I.sort()
+f()
