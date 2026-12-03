@@ -7,7 +7,5 @@ L=M=0
 for a in S:
 	for b in S:
 		d=(b-a)*1j
-		if(a+d)in S and (b+d)in S:
-			if d.real>0 and d.imag==0:L+=1
-			if d.real>0 and d.imag>=0:M+=1
+		if(a+d)in S and(b+d)in S and d.real>0:L+=d.imag==0;M+=d.imag>=0
 print(L,M)
