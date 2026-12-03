@@ -1,11 +1,10 @@
-I=list(open(0))
-S=set()
-for A in range(len(I)):
-	for C in range(len(I[A])):
-		if I[A][C]=='#':S.add((A+C*1j))
+I=open(0,'rb').read()
+W=I.find(10)+1
+S={(i%W,i//W)for i,c in enumerate(I)if c==35}
 L=M=0
-for a in S:
-	for b in S:
-		d=(b-a)*1j
-		if(a+d)in S and(b+d)in S and d.real>0:L+=d.imag==0;M+=d.imag>=0
+for a,b in S:
+	for c,d in S:
+		p=d-b
+		q=a-c
+		if(a+p,b+q)in S and(c+p,d+q)in S and p>0:L+=q==0;M+=q>=0
 print(L,M)
