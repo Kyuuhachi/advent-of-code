@@ -1,6 +1,6 @@
 I=open(0,'rb').read()
 W=I.find(10)+1
-S={(i%W,i//W)for i,c in enumerate(I)if c==35}
+S={(i%W,i//W)for i,c in enumerate(I)if c&1}
 L=M=0
 for a,b in S:
 	for c,d in S:
