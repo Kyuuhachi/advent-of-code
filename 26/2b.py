@@ -1,3 +1,3 @@
 A=B=0
-for b in input():A+=~(A+"rvbgy".find(b))%6+1;B+=6
+for b in input():B+=6;A=("roygbv"*B).find(b,A+1)
 print(A,B-5)
