@@ -2,5 +2,5 @@
 def W(s,t=0):
 	while True:
 		t+=1
-		if all(len(set(s[d::t]+'?'))<3 for d in range(t)):return t
+		if all(len({*s[d::t]+'?'})<3 for d in range(t)):return t
 print(sum(map(W,I)),W(''.join(I)))
