@@ -1,5 +1,5 @@
 I=open(0).read()
-S={0}
+S=0,
 for i in range(12):S={y*(y<1e4)for
 i in I.split()for
 n in S for y
