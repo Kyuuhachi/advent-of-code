@@ -7,9 +7,6 @@ def f(i,n):
  if i[1]=='o':return int(f"{n:o}")
  if i[1]=='b':return n//10
 S={0}
-for _ in"a"*3:
- S={f(i,n)for i in I for n in S}
-print(sum(S))
-for _ in"a"*9:
+for i in range(12):
  S={f(i,n)for i in I for n in S if f(i,n)<1e4}
-print(sum(S))
+ if i%8==3:print(sum(S))
