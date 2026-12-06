@@ -6,7 +6,7 @@ for i in H(open(0).read()):
  for b in H(B,","):G(a,{a}).add(b);G(b,{b}).add(a)
 S={*M}
 for K in M:
- S={k for k in S if len(S&M[k])%4<2};d={};q=[(K,0)]*(len(M[K])==3)
+ S={k for k in S if len(S&M[k])%4<2};d={};q=[(K,0)]*(len(M[K])<4)
  for k,x in q:
   if k not in d:d[k]=x;q+=[(v,x+1)for v in M[k]]
  if d:w=d["1"];a,b=d["3"]-w,d["2026"]-w;a+4 or(P:=b);a-14 or(Q:=b)
