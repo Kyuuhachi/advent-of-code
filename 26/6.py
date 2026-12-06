@@ -18,6 +18,6 @@ for K in{k for k in M if len(M[k])==3}:
    d[k]=x
    q+=[(v,x+1)for v in M[k]]
  a,b=d["3"]-d["1"],d["2026"]-d["1"]
- if a==-4:P=b
+ if-4==a:P=b
  if a==14:Q=b
 print(*S,47+(Q-P)//2,30+(Q+P)//2)
