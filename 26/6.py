@@ -1,9 +1,10 @@
 M={}
+G=M.setdefault
 for i in open(0).read().split():
  a,B=i.split("-")
  for b in B.split(","):
-  M.setdefault(a,set()).add(b)
-  M.setdefault(b,set()).add(a)
+  G(a,set()).add(b)
+  G(b,set()).add(a)
 
 S={*M}
 while len(S)>1:
