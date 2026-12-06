@@ -10,8 +10,7 @@ while len(S)>1:
  S={k for k in S if len(S&M[k])>2}
 print(*S)
 
-corners = {k for k in M if len(M[k])==2}
-for K in corners:
+for K in{k for k in M if len(M[k])==2}:
  d={}
  q=[(K,0)]
  for k,x in q:
