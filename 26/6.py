@@ -3,15 +3,15 @@ G=M.setdefault
 for i in open(0).read().split():
  a,B=i.split("-")
  for b in B.split(","):
-  G(a,set()).add(b)
-  G(b,set()).add(a)
+  G(a,{a}).add(b)
+  G(b,{b}).add(a)
 
 S={*M}
 while len(S)>1:
- S={k for k in S if len(S&M[k])>2}
+ S={k for k in S if len(S&M[k])>3}
 print(*S)
 
-for K in{k for k in M if len(M[k])==2}:
+for K in{k for k in M if len(M[k])==3}:
  d={}
  q=[(K,0)]
  for k,x in q:
