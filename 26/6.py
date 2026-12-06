@@ -1,6 +1,6 @@
 M={}
 G=M.setdefault
-for i in open(0).read().split():
+for i in open(0):
  a,*B=eval(i.replace(*"-,"))
  for b in B:G(a,{a}).add(b);G(b,{b}).add(a)
 S={*M}
