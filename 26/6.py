@@ -9,7 +9,6 @@ for i in open(0).read().split():
 S={*M}
 while len(S)>1:
  S={k for k in S if len(S&M[k])>3}
-print(*S)
 
 for K in{k for k in M if len(M[k])==3}:
  d={}
@@ -21,4 +20,4 @@ for K in{k for k in M if len(M[k])==3}:
  a,b=d["3"]-d["1"],d["2026"]-d["1"]
  if a==-4:P=b
  if a==14:Q=b
-print((94+Q-P)//2,(60+Q+P)//2)
+print(*S,(94+Q-P)//2,(60+Q+P)//2)
