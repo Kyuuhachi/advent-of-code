@@ -1,8 +1,9 @@
 M={}
 G=M.setdefault
-for i in open(0).read().split():
- a,B=i.split("-")
- for b in B.split(","):G(a,{a}).add(b);G(b,{b}).add(a)
+H=str.split
+for i in H(open(0).read()):
+ a,B=H(i,"-")
+ for b in H(B,","):G(a,{a}).add(b);G(b,{b}).add(a)
 S={*M}
 for K in M:
  S={k for k in S if len(S&M[k])%4<2};d=[{},M][len(M[K])!=3];q=[(K,0)]
