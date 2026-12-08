@@ -1,10 +1,6 @@
 I,B,C=open(0).read().split()[1::3]
 def g(a):
- while a>=len(I):
-  q=len(I)
-  k=0
-  while a>q+k:k+=1;q+=k
-  a=2*k+q-a
+ while a>=len(I):b=a-len(I);k=int((8*b+8)**.5)-1>>1;a=k*(k+5)//2-b
  return I[a]
 
 print(''.join(g(P+int(B)-1)for P in range(int(C))))
